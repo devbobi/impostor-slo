@@ -23,23 +23,23 @@ class DomovScreen extends StatelessWidget {
               children: [
                 const SizedBox(height: 24),
                 const Text(
-                  '🥸',
+                  '🍓',
                   style: TextStyle(fontSize: 64),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'VSILJIVEC',
+                  'DRUŽABNE IGRE',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                         fontWeight: FontWeight.w900,
-                        letterSpacing: 4,
+                        letterSpacing: 3,
                         color: AppTheme.besedilo,
                       ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Družabne igre za en telefon',
+                  'Zabava za en telefon',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: AppTheme.akcent2,
