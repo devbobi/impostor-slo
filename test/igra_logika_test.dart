@@ -2,7 +2,9 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impostor_slo/models/igralec.dart';
+import 'package:impostor_slo/models/kategorija.dart';
 import 'package:impostor_slo/models/nastavitve_igre.dart';
+import 'package:impostor_slo/state/igra_controller.dart';
 import 'package:impostor_slo/state/igra_logika.dart';
 
 void main() {
@@ -76,6 +78,71 @@ void main() {
       expect(NastavitveIgre.najvecImpostorjev(6), 2);
       expect(NastavitveIgre.najvecImpostorjev(9), 3);
       expect(NastavitveIgre.najvecImpostorjev(10), 3);
+    });
+  });
+
+  group('IgraController', () {
+    const kategorije = [
+      Kategorija(
+        id: 'hrana',
+        ime: 'Hrana',
+        emoji: '🍽️',
+        besede: ['Pica', 'Burek', 'Potica', 'Krof'],
+      ),
+    ];
+
+    IgraController nova({bool tihi = false}) => IgraController(
+          random: Random(9),
+        )
+          ..posodobiNastavitve(
+            NastavitveIgre(steviloIgralcev: 4, tihiVsiljivec: tihi),
+          )
+          ..zacniIgro(kategorije, const []);
+
+    void doGlasovanja(IgraController c) {
+      for (var i = 0; i < 4; i++) {
+        c.naslednjeRazkritje();
+      }
+      c.pojdiNaGlasovanje();
+    }
+
+    test('ujet vsiljivec lahko še ugiba; če ugane, dobi točke on', () {
+      final c = nova();
+      doGlasovanja(c);
+      final vsiljivec = c.state.igralci.firstWhere((i) => i.jeImpostor);
+      c.izlociIgralca(vsiljivec);
+      expect(c.state.cakaUgibanje, isTrue);
+      expect(c.state.tocke.every((t) => t == 0), isTrue);
+      c.vsiljivecUgiba(uganil: true);
+      expect(c.state.izid, Izid.impostorUganil);
+      expect(c.state.tocke[vsiljivec.stevilka - 1], tockeVsiljivcu);
+    });
+
+    test('izločen nedolžni da točke vsiljivcu, točke ostanejo za nov krog', () {
+      final c = nova();
+      doGlasovanja(c);
+      c.izlociIgralca(c.state.igralci.firstWhere((i) => !i.jeImpostor));
+      expect(c.state.izid, Izid.impostorPrezivel);
+      final tocke = c.state.tocke;
+      c.ponoviIgro(kategorije);
+      expect(c.state.tocke, tocke);
+    });
+
+    test('tihi vsiljivec dobi drugo besedo iz iste kategorije', () {
+      final c = nova(tihi: true);
+      expect(c.state.besedaVsiljivca, isNotNull);
+      expect(c.state.besedaVsiljivca, isNot(c.state.skrivnaBeseda));
+      expect(kategorije.first.besede, contains(c.state.besedaVsiljivca));
+    });
+
+    test('besede se v kategoriji ne ponovijo, dokler ne pridejo vse', () {
+      final c = nova();
+      final besede = {c.state.skrivnaBeseda};
+      for (var i = 0; i < 3; i++) {
+        c.ponoviIgro(kategorije);
+        besede.add(c.state.skrivnaBeseda);
+      }
+      expect(besede.length, 4);
     });
   });
 }

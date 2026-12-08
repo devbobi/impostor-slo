@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../state/bomba_controller.dart';
+import '../widgets/skupno.dart';
 import 'bomba_igra_screen.dart';
 import 'bomba_nastavitve_screen.dart';
 import 'bomba_rezultat_screen.dart';
@@ -13,16 +14,15 @@ class BombaKoren extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final faza = ref.watch(bombaControllerProvider.select((s) => s.faza));
-
-    final Widget zaslon = switch (faza) {
-      BombaFaza.nastavitve => const BombaNastavitveScreen(),
-      BombaFaza.igra => const BombaIgraScreen(),
-      BombaFaza.konec => const BombaRezultatScreen(),
-    };
-
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 300),
-      child: KeyedSubtree(key: ValueKey(faza), child: zaslon),
+    return IgraKoren(
+      faza: faza,
+      vIgri: faza == BombaFaza.igra,
+      onKoncaj: ref.read(bombaControllerProvider.notifier).ponastavi,
+      zaslon: switch (faza) {
+        BombaFaza.nastavitve => const BombaNastavitveScreen(),
+        BombaFaza.igra => const BombaIgraScreen(),
+        BombaFaza.konec => const BombaRezultatScreen(),
+      },
     );
   }
 }

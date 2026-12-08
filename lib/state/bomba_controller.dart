@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/bomba_nastavitve.dart';
 import '../models/tema.dart';
+import 'kupcek.dart';
 
 enum BombaFaza { nastavitve, igra, konec }
 
@@ -15,6 +16,7 @@ class BombaStanje {
     this.trajanjeMs = 0,
     this.trenutniIndex = 0,
     this.porazenecIndex,
+    this.porazi = const [],
   });
 
   final BombaFaza faza;
@@ -30,103 +32,100 @@ class BombaStanje {
   /// Kdo je držal bombo, ko je počila.
   final int? porazenecIndex;
 
+  /// Kolikokrat je bomba počila pri posameznem igralcu (čez več rund).
+  final List<int> porazi;
+
   String get trenutnoIme => nastavitve.imeZa(trenutniIndex);
 
   String? get porazenecIme =>
       porazenecIndex == null ? null : nastavitve.imeZa(porazenecIndex!);
-
-  BombaStanje kopija({
-    BombaFaza? faza,
-    BombaNastavitve? nastavitve,
-    Tema? tema,
-    int? trajanjeMs,
-    int? trenutniIndex,
-    int? porazenecIndex,
-    bool pocistiPorazenca = false,
-  }) {
-    return BombaStanje(
-      faza: faza ?? this.faza,
-      nastavitve: nastavitve ?? this.nastavitve,
-      tema: tema ?? this.tema,
-      trajanjeMs: trajanjeMs ?? this.trajanjeMs,
-      trenutniIndex: trenutniIndex ?? this.trenutniIndex,
-      porazenecIndex:
-          pocistiPorazenca ? null : (porazenecIndex ?? this.porazenecIndex),
-    );
-  }
 }
 
 class BombaController extends StateNotifier<BombaStanje> {
-  BombaController()
-      : super(const BombaStanje(
+  BombaController({Random? random})
+      : _random = random ?? Random(),
+        super(const BombaStanje(
           faza: BombaFaza.nastavitve,
           nastavitve: BombaNastavitve(),
         ));
 
-  final Random _random = Random();
+  final Random _random;
+  late final Kupcki<int, Tema> _teme = Kupcki(_random);
 
   void posodobiNastavitve(BombaNastavitve n) {
-    state = state.kopija(nastavitve: n);
+    state = BombaStanje(
+      faza: state.faza,
+      nastavitve: n,
+      porazi: state.porazi,
+    );
   }
 
-  /// Začne igro: izbere temo, naključno trajanje in naključnega začetnika.
-  void zacni(List<Tema> vseTeme) {
-    final n = state.nastavitve;
+  /// Začne rundo: izbere temo (brez ponavljanja), naključno trajanje in
+  /// naključnega začetnika.
+  void zacni(List<Tema> vseTeme, List<String> imena) {
+    final n = state.nastavitve.kopija(imena: imena);
+    final tema = n.temaId == null
+        ? _teme.za(0, vseTeme).vleci()
+        : izberiAliNakljucno(vseTeme, n.temaId, (t) => t.id, _random);
 
-    final Tema tema;
-    if (n.temaId == null) {
-      tema = vseTeme[_random.nextInt(vseTeme.length)];
-    } else {
-      tema = vseTeme.firstWhere(
-        (t) => t.id == n.temaId,
-        orElse: () => vseTeme[_random.nextInt(vseTeme.length)],
-      );
-    }
-
-    state = state.kopija(
+    state = BombaStanje(
       faza: BombaFaza.igra,
+      nastavitve: n,
       tema: tema,
       trajanjeMs: nakljucnoTrajanjeMs(n.dolzina, _random),
       trenutniIndex: _random.nextInt(n.steviloIgralcev),
-      pocistiPorazenca: true,
+      porazi: state.porazi.length == n.steviloIgralcev
+          ? state.porazi
+          : List.filled(n.steviloIgralcev, 0),
     );
   }
 
   /// Podaj bombo naslednjemu igralcu.
   void podaj() {
     if (state.faza != BombaFaza.igra) return;
-    final naslednji =
-        (state.trenutniIndex + 1) % state.nastavitve.steviloIgralcev;
-    state = state.kopija(trenutniIndex: naslednji);
+    state = BombaStanje(
+      faza: state.faza,
+      nastavitve: state.nastavitve,
+      tema: state.tema,
+      trajanjeMs: state.trajanjeMs,
+      trenutniIndex:
+          (state.trenutniIndex + 1) % state.nastavitve.steviloIgralcev,
+      porazi: state.porazi,
+    );
   }
 
   /// Bomba je počila — izgubi tisti, ki je trenutno na vrsti.
   void eksplodiraj() {
     if (state.faza != BombaFaza.igra) return;
-    state = state.kopija(
+    final porazi = [...state.porazi];
+    porazi[state.trenutniIndex]++;
+    state = BombaStanje(
       faza: BombaFaza.konec,
+      nastavitve: state.nastavitve,
+      tema: state.tema,
+      trenutniIndex: state.trenutniIndex,
       porazenecIndex: state.trenutniIndex,
+      porazi: porazi,
     );
   }
 
   /// Nova runda z istimi nastavitvami.
-  void ponovi(List<Tema> vseTeme) => zacni(vseTeme);
+  void ponovi(List<Tema> vseTeme) => zacni(vseTeme, state.nastavitve.imena);
 
   /// Nazaj na nastavitve.
   void ponastavi() {
     state = BombaStanje(
       faza: BombaFaza.nastavitve,
       nastavitve: state.nastavitve,
+      porazi: state.porazi,
     );
   }
 }
 
 /// Naključno trajanje bombe znotraj razpona izbrane dolžine.
-/// Ločeno in čisto zaradi testiranja.
 int nakljucnoTrajanjeMs(BombaDolzina dolzina, Random random) {
   final razpon = dolzina.maxSek - dolzina.minSek;
   final sekunde = dolzina.minSek + random.nextInt(razpon + 1);
-  // Dodatna naključnost v milisekundah, da čas ni "okrogel".
   return sekunde * 1000 + random.nextInt(1000);
 }
 

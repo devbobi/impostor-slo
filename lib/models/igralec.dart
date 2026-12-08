@@ -4,17 +4,11 @@ enum Vloga { navadni, impostor }
 /// En igralec v krogu igre. Igralci so oštevilčeni; ime je neobvezno —
 /// če ni vneseno, se prikaže privzeto "Igralec N".
 class Igralec {
-  Igralec({
-    required this.stevilka,
-    required this.vloga,
-    this.ime,
-    this.izlocen = false,
-  });
+  const Igralec({required this.stevilka, required this.vloga, this.ime});
 
   final int stevilka;
   final Vloga vloga;
   final String? ime;
-  bool izlocen;
 
   bool get jeImpostor => vloga == Vloga.impostor;
 

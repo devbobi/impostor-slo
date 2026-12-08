@@ -5,11 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
-import '../data/besede_repository.dart';
+import '../data/vsebina.dart';
 import '../models/celo_nastavitve.dart';
 import '../state/celo_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ozadje.dart';
+import '../widgets/skupno.dart';
 
 const Color _barvaIgre = Color(0xFF9CCC65);
 
@@ -48,16 +49,16 @@ class _CeloKorenState extends ConsumerState<CeloKoren> {
       (_, next) => _nastaviOrientacijo(next),
     );
 
-    final Widget zaslon = switch (faza) {
-      CeloFaza.nastavitve => const _NastavitveZaslon(),
-      CeloFaza.odstevanje => const _OdstevanjeZaslon(),
-      CeloFaza.igra => const _IgraZaslon(),
-      CeloFaza.konec => const _RezultatZaslon(),
-    };
-
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 250),
-      child: KeyedSubtree(key: ValueKey(faza), child: zaslon),
+    return IgraKoren(
+      faza: faza,
+      vIgri: faza == CeloFaza.odstevanje || faza == CeloFaza.igra,
+      onKoncaj: ref.read(celoControllerProvider.notifier).ponastavi,
+      zaslon: switch (faza) {
+        CeloFaza.nastavitve => const _NastavitveZaslon(),
+        CeloFaza.odstevanje => const _OdstevanjeZaslon(),
+        CeloFaza.igra => const _IgraZaslon(),
+        CeloFaza.konec => const _RezultatZaslon(),
+      },
     );
   }
 }
@@ -69,168 +70,52 @@ class _NastavitveZaslon extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final n = ref.watch(celoControllerProvider.select((s) => s.nastavitve));
     final controller = ref.read(celoControllerProvider.notifier);
-    final kategorijeAsync = ref.watch(kategorijeProvider);
+    void spremeni(CeloNastavitve nove) => controller.posodobiNastavitve(nove);
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('🙈 Beseda na čelu')),
-      body: Ozadje(
-        child: SafeArea(
-          child: kategorijeAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  'Napaka pri nalaganju besed:\n$e',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppTheme.nevarnost),
-                ),
-              ),
-            ),
-            data: (kategorije) => Column(
-              children: [
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.all(20),
-                    children: [
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '🙈 Kako se igra',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleMedium
-                                    ?.copyWith(
-                                      fontWeight: FontWeight.w800,
-                                      color: _barvaIgre,
-                                    ),
-                              ),
-                              const SizedBox(height: 8),
-                              const Text(
-                                'Telefon si daš na čelo — besede ne vidiš, '
-                                'vidijo pa jo vsi drugi. Oni opisujejo, ti '
-                                'ugibaš.\n\n'
-                                '⬇️ Ko uganeš — nagni telefon DOL.\n'
-                                '⬆️ Če ne veš — nagni GOR za preskok.',
-                                style: TextStyle(
-                                  color: AppTheme.besediloTiho,
-                                  height: 1.4,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      const _Naslov('Čas'),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          for (final s in CeloNastavitve.moznCas) ...[
-                            Expanded(
-                              child: GestureDetector(
-                                onTap: () => controller.posodobiNastavitve(
-                                  n.kopija(sekunde: s),
-                                ),
-                                child: AnimatedContainer(
-                                  duration: const Duration(milliseconds: 180),
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 14),
-                                  decoration: BoxDecoration(
-                                    color: n.sekunde == s
-                                        ? _barvaIgre
-                                        : AppTheme.povrsina,
-                                    borderRadius: BorderRadius.circular(14),
-                                    border: Border.all(
-                                      color: n.sekunde == s
-                                          ? _barvaIgre
-                                          : AppTheme.povrsinaSvetla,
-                                      width: 1.5,
-                                    ),
-                                  ),
-                                  child: Text(
-                                    '$s s',
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      color: n.sekunde == s
-                                          ? const Color(0xFF16250A)
-                                          : AppTheme.besedilo,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            if (s != CeloNastavitve.moznCas.last)
-                              const SizedBox(width: 8),
-                          ],
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      Card(
-                        child: SwitchListTile(
-                          value: n.uporabiNagib,
-                          activeThumbColor: _barvaIgre,
-                          title: const Text('Nagib telefona'),
-                          subtitle: Text(
-                            n.uporabiNagib
-                                ? 'Nagni dol = pravilno, gor = preskoči'
-                                : 'Tapni desno = pravilno, levo = preskoči',
-                            style: const TextStyle(
-                              color: AppTheme.besediloTiho,
-                            ),
-                          ),
-                          onChanged: (v) => controller.posodobiNastavitve(
-                            n.kopija(uporabiNagib: v),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      const _Naslov('Kategorija'),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: [
-                          _Cip(
-                            ime: '🎲 Naključno',
-                            izbran: n.kategorijaId == null,
-                            onTap: () => controller.posodobiNastavitve(
-                              n.kopija(pocistiKategorijo: true),
-                            ),
-                          ),
-                          for (final k in kategorije)
-                            _Cip(
-                              ime: '${k.emoji} ${k.ime}',
-                              izbran: n.kategorijaId == k.id,
-                              onTap: () => controller.posodobiNastavitve(
-                                n.kopija(kategorijaId: k.id),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                  child: ElevatedButton(
-                    onPressed: () => controller.zacni(kategorije),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _barvaIgre,
-                      foregroundColor: const Color(0xFF16250A),
-                    ),
-                    child: const Text('ZAČNI'),
-                  ),
-                ),
-              ],
-            ),
-          ),
+    return NastavitveZaslon(
+      naslov: '🙈 Beseda na čelu',
+      podatki: ref.watch(kategorijeProvider),
+      vsebina: (kategorije) => [
+        const KakoSeIgra(
+          emoji: '🙈',
+          barva: _barvaIgre,
+          besedilo: 'Telefon si daš na čelo: besede ne vidiš, vidijo pa jo '
+              'vsi drugi. Oni opisujejo, ti ugibaš.\n\n'
+              '⬇️ Ko uganeš, nagni telefon DOL.\n'
+              '⬆️ Če ne veš, ga nagni GOR in preskoči.',
         ),
+        const Razdelek('Čas'),
+        IzbiraVrstica<int>(
+          moznosti: CeloNastavitve.moznCas,
+          izbrana: n.sekunde,
+          oznaka: (s) => '$s s',
+          barva: _barvaIgre,
+          onIzberi: (s) => spremeni(n.kopija(sekunde: s)),
+        ),
+        const SizedBox(height: 12),
+        Stikalo(
+          naslov: 'Nagib telefona',
+          pojasnilo: n.uporabiNagib
+              ? 'Nagni dol = pravilno, gor = preskoči'
+              : 'Tapni desno = pravilno, levo = preskoči',
+          vrednost: n.uporabiNagib,
+          barva: _barvaIgre,
+          onSpremeni: (v) => spremeni(n.kopija(uporabiNagib: v)),
+        ),
+        const Razdelek('Kategorija'),
+        IzbiraKategorije(
+          moznosti: [for (final k in kategorije) (k.id, '${k.emoji} ${k.ime}')],
+          izbrana: n.kategorijaId,
+          barva: _barvaIgre,
+          onIzberi: (id) => spremeni(id == null
+              ? n.kopija(pocistiKategorijo: true)
+              : n.kopija(kategorijaId: id)),
+        ),
+      ],
+      gumb: (kategorije) => GlavniGumb(
+        besedilo: 'ZAČNI',
+        barva: _barvaIgre,
+        onPressed: () => controller.zacni(kategorije),
       ),
     );
   }
@@ -403,8 +288,7 @@ class _IgraZaslonState extends ConsumerState<_IgraZaslon> {
     if (_odziv != null) {
       final pravilno = _odziv!;
       return Scaffold(
-        backgroundColor:
-            pravilno ? AppTheme.uspeh : AppTheme.povrsinaSvetla,
+        backgroundColor: pravilno ? AppTheme.uspeh : AppTheme.povrsinaSvetla,
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -419,9 +303,7 @@ class _IgraZaslonState extends ConsumerState<_IgraZaslon> {
                 style: TextStyle(
                   fontSize: 34,
                   fontWeight: FontWeight.w900,
-                  color: pravilno
-                      ? const Color(0xFF00281B)
-                      : AppTheme.besedilo,
+                  color: pravilno ? const Color(0xFF00281B) : AppTheme.besedilo,
                 ),
               ),
             ],
@@ -549,7 +431,8 @@ class _RezultatZaslon extends ConsumerWidget {
                         )
                       : ListView.separated(
                           itemCount: stanje.rezultati.length,
-                          separatorBuilder: (_, __) => const SizedBox(height: 8),
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 8),
                           itemBuilder: (context, i) {
                             final r = stanje.rezultati[i];
                             return Container(
@@ -588,91 +471,21 @@ class _RezultatZaslon extends ConsumerWidget {
                         ),
                 ),
                 const SizedBox(height: 12),
-                ElevatedButton(
+                GlavniGumb(
+                  besedilo: 'ŠE ENKRAT',
+                  barva: _barvaIgre,
                   onPressed: kategorije.isEmpty
                       ? null
                       : () => controller.ponovi(kategorije),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _barvaIgre,
-                    foregroundColor: const Color(0xFF16250A),
-                  ),
-                  child: const Text('ŠE ENKRAT'),
                 ),
                 const SizedBox(height: 10),
-                OutlinedButton(
+                DrugotniGumb(
+                  besedilo: 'NASTAVITVE',
                   onPressed: controller.ponastavi,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(50),
-                    foregroundColor: AppTheme.besedilo,
-                    side: const BorderSide(color: AppTheme.povrsinaSvetla),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  child: const Text(
-                    'NASTAVITVE',
-                    style: TextStyle(fontWeight: FontWeight.w700),
-                  ),
                 ),
                 const SizedBox(height: 20),
               ],
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Naslov extends StatelessWidget {
-  const _Naslov(this.besedilo);
-
-  final String besedilo;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      besedilo,
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w700,
-        color: AppTheme.besedilo,
-      ),
-    );
-  }
-}
-
-class _Cip extends StatelessWidget {
-  const _Cip({
-    required this.ime,
-    required this.izbran,
-    required this.onTap,
-  });
-
-  final String ime;
-  final bool izbran;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: izbran ? _barvaIgre : AppTheme.povrsina,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: izbran ? _barvaIgre : AppTheme.povrsinaSvetla,
-            width: 1.5,
-          ),
-        ),
-        child: Text(
-          ime,
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            color: izbran ? const Color(0xFF16250A) : AppTheme.besedilo,
           ),
         ),
       ),

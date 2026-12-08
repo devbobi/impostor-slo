@@ -1,36 +1,30 @@
-# 🥸 Vsiljivec
+# 🍓 Podaj naprej
 
-Družabna party igra tipa *social deduction* (v slogu Spyfall) — **v slovenščini**, za en telefon in skupino prijateljev (»pass & play«).
+Družabne igre **v slovenščini** za en telefon in skupino prijateljev, brez interneta.
 
-Večina igralcev pozna skrivno besedo. Eden (ali več) je **impostor** in besede ne pozna — poskuša blefirati in ostati neopažen. Ostali z namigi ugotavljajo, kdo se pretvarja.
+## 🎮 Igre
 
-## ✨ Značilnosti
+**Ugibanje in blefiranje**
 
-- 🇸🇮 Popolnoma v slovenščini (vmesnik in besede).
-- 📱 Način **pass & play** — potrebujete le en telefon, brez interneta.
-- 👥 3–10 igralcev, 1–3 impostorji.
-- 🗂️ 5 kategorij besed (hrana, poklici, filmi/serije, živali, kraji v Sloveniji).
-- ⏱️ Nastavljiv časovnik za krog namigovanja.
-- 🎴 Animirano razkritje vloge (flip karta).
-- 🌙 Temna, party-friendly tema.
+- 🕵️ **Vsiljivec**: vsi poznajo skrivno besedo, razen enega. Kdo blefira? Na voljo je tudi tihi način, v katerem vsiljivec dobi podobno besedo in ne ve, da je vsiljivec.
+- 💣 **Bomba**: naštevaj besede na temo in podaj naprej. Kdor drži bombo, ko poči, izgubi.
+- 🚫 **Prepovedane besede**: opisuj besedo brez prepovedanih. Ekipe ugibajo, čas teče.
+- 🎭 **Pantomima**: pokaži besedo brez govorjenja. Igrata dve ekipi.
+- 🙈 **Beseda na čelu**: telefon na čelo, drugi opisujejo, ti ugibaš. Nagib telefona pomeni »zadel« ali »preskoči«.
 
-## 🎮 Potek igre
+**Za pogovor in smeh**
 
-1. **Priprava** — izberi število igralcev, kategorijo in število impostorjev.
-2. **Razkritje** — telefon kroži; vsak na skrivaj pogleda svojo vlogo/besedo.
-3. **Namigovanje** — vsak po vrsti pove en namig, povezan z besedo (opcijski časovnik).
-4. **Glasovanje** — izberete, koga izločite.
-5. **Razplet** — če ujamete impostorja, zmagajo navadni; sicer zmaga impostor.
+- 🤔 **Kdo bi najverjetneje?**: preberi trditev, vsi pokažejo na enega. Kdor dobi največ prstov, dobi točko.
+- 🙊 **Nikoli še nisem**: kdor je to že naredil, prizna.
+- ⚖️ **Raje bi**: dve možnosti, vsak izbere eno.
+- 🎯 **Resnica ali izziv**: vsak igralec izbere med vprašanjem in nalogo.
+
+V nastavitvah aplikacije lahko vklopiš **18+ paket** z drznejšimi vprašanji in pravili pitja (privzeto izklopljen). Imena igralcev si aplikacija zapomni med igrami.
 
 ## 🛠️ Tehnologija
 
-- **Flutter** (Dart) — gladke animacije, majhna velikost, kasnejši port na iOS.
-- **Riverpod** — upravljanje stanja.
-- Besede shranjene lokalno v `assets/data/besede.json`.
-
-Arhitektura je modularna, tako da je mogoče kasneje dodati:
-- **online multiplayer** (npr. Firebase Firestore, sistem sob s kodo),
-- **dodatne jezike** (lokalizacija prek `intl`/ARB).
+- **Flutter** (Dart) in **Riverpod** za upravljanje stanja.
+- Vsebina iger je shranjena lokalno v `assets/data/` (JSON, ločeno `vsi` / `odrasli`).
 
 ## 🚀 Zagon (razvoj)
 
@@ -41,26 +35,20 @@ Potrebuješ nameščen [Flutter SDK](https://docs.flutter.dev/get-started/instal
 git clone https://github.com/devbobi/impostor-slo.git
 cd impostor-slo
 
-# 2. Ustvari platformske mape (android/ios) — potrebno enkrat
-flutter create .
-
-# 3. Namesti odvisnosti
+# 2. Namesti odvisnosti
 flutter pub get
 
-# 4. Zaženi na priključeni napravi ali emulatorju
+# 3. Zaženi na priključeni napravi ali emulatorju
 flutter run
 ```
-
-> Datoteke v `lib/`, `assets/`, `test/`, `pubspec.yaml` so že v repozitoriju.
-> `flutter create .` samo dogenerira `android/` in `ios/` ovojnico ter jih ne prepiše.
 
 ## 📦 Izgradnja APK za Android
 
 ```bash
-flutter build apk --release
+flutter build apk --release --split-per-abi
 ```
 
-Datoteka nastane v `build/app/outputs/flutter-apk/app-release.apk` — prenesi jo na telefon in namesti (dovoli namestitev iz neznanih virov).
+Za večino telefonov je prava datoteka `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`. Prenesi jo na telefon in namesti (dovoli namestitev iz neznanih virov).
 
 ## 🧪 Testi in analiza
 
@@ -68,14 +56,6 @@ Datoteka nastane v `build/app/outputs/flutter-apk/app-release.apk` — prenesi j
 flutter analyze
 flutter test
 ```
-
-## 🗺️ Načrt (roadmap)
-
-- [ ] Vnos imen igralcev (namesto »Igralec 1, 2 …«).
-- [ ] Več besed in kategorij + uporabniške (custom) kategorije.
-- [ ] Zvočni učinki in vibracije.
-- [ ] Online multiplayer s kodo sobe.
-- [ ] Večjezičnost.
 
 ## 📄 Licenca
 

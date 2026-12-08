@@ -1,4 +1,4 @@
-import 'imena_util.dart';
+import '../state/aplikacija.dart';
 
 /// Prednastavljeni razponi trajanja bombe. Točen čas je naključen znotraj
 /// razpona, tako da nikoli ni enako dolgo — in nihče ne ve, kdaj poči.

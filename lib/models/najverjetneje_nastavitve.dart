@@ -1,4 +1,4 @@
-import 'imena_util.dart';
+import '../state/aplikacija.dart';
 
 /// Uporabniške nastavitve igre "Kdo je najbolj verjetno?".
 class NajverjetnejeNastavitve {

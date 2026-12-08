@@ -34,6 +34,12 @@ class AppTheme {
   static Color barvaIgralca(int index) =>
       igralecBarve[index % igralecBarve.length];
 
+  /// Barva besedila, ki je berljiva na podlagi [podlaga]:
+  /// temna na svetlih barvah (rumena, zelena), bela na temnih.
+  static Color naBarvi(Color podlaga) => podlaga.computeLuminance() > 0.4
+      ? Color.lerp(podlaga, Colors.black, 0.82)!
+      : Colors.white;
+
   static ThemeData temna() {
     final osnova = ThemeData.dark(useMaterial3: true);
     return osnova.copyWith(
