@@ -1,4 +1,4 @@
-"""Generira ikono 'Družabne igre' — vesele jagode na veselem gradientu."""
+"""Generira ikono 'Podaj naprej' — vesele jagode na veselem gradientu."""
 import math
 import os
 from PIL import Image, ImageDraw

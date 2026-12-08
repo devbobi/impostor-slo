@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impostor_slo/models/bomba_nastavitve.dart';
+import 'package:impostor_slo/models/tema.dart';
 import 'package:impostor_slo/state/bomba_controller.dart';
 
 void main() {
@@ -17,28 +18,53 @@ void main() {
     });
 
     test('ni vedno enako dolgo', () {
-      final vrednosti = <int>{};
-      for (var seed = 0; seed < 30; seed++) {
-        vrednosti.add(nakljucnoTrajanjeMs(BombaDolzina.normalno, Random(seed)));
-      }
+      final vrednosti = <int>{
+        for (var seed = 0; seed < 30; seed++)
+          nakljucnoTrajanjeMs(BombaDolzina.normalno, Random(seed)),
+      };
       expect(vrednosti.length, greaterThan(5));
     });
   });
 
-  group('BombaNastavitve.imeZa', () {
-    test('vrne vneseno ime, sicer privzeto', () {
-      const n = BombaNastavitve(
-        steviloIgralcev: 3,
-        imena: ['Ana', '', 'Bojan'],
-      );
-      expect(n.imeZa(0), 'Ana');
-      expect(n.imeZa(1), 'Igralec 2');
-      expect(n.imeZa(2), 'Bojan');
+  group('BombaController', () {
+    const teme = [
+      Tema(id: 'a', ime: 'A', emoji: '🅰️'),
+      Tema(id: 'b', ime: 'B', emoji: '🅱️'),
+    ];
+
+    test('poraz se šteje pri tistem, ki drži bombo, čez več rund', () {
+      final c = BombaController(random: Random(1))
+        ..posodobiNastavitve(const BombaNastavitve(steviloIgralcev: 3))
+        ..zacni(teme, const ['Ana', '', 'Bojan']);
+      final prvi = c.state.trenutniIndex;
+      c.eksplodiraj();
+      expect(c.state.porazenecIndex, prvi);
+      c
+        ..ponovi(teme)
+        ..podaj();
+      final drugi = c.state.trenutniIndex;
+      c.eksplodiraj();
+      expect(c.state.porazi.reduce((a, b) => a + b), 2);
+      expect(c.state.porazi[drugi], greaterThanOrEqualTo(1));
     });
 
-    test('vrne privzeto, če imen sploh ni', () {
-      const n = BombaNastavitve(steviloIgralcev: 4);
-      expect(n.imeZa(2), 'Igralec 3');
+    test('imena: vneseno ime ali privzeto', () {
+      final c = BombaController(random: Random(1))
+        ..posodobiNastavitve(const BombaNastavitve(steviloIgralcev: 3))
+        ..zacni(teme, const ['Ana', '', 'Bojan']);
+      expect(c.state.nastavitve.imeZa(0), 'Ana');
+      expect(c.state.nastavitve.imeZa(1), 'Igralec 2');
+    });
+
+    test('naključne teme se ne ponovijo zapored', () {
+      final c = BombaController(random: Random(7))
+        ..posodobiNastavitve(const BombaNastavitve(steviloIgralcev: 2));
+      String? prejsnja;
+      for (var i = 0; i < 20; i++) {
+        c.zacni(teme, const []);
+        expect(c.state.tema!.id, isNot(prejsnja));
+        prejsnja = c.state.tema!.id;
+      }
     });
   });
 }

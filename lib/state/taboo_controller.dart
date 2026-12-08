@@ -4,11 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/taboo_kartica.dart';
 import '../models/taboo_nastavitve.dart';
+import 'kupcek.dart';
+import 'tocke.dart';
 
 enum TabooFaza {
   nastavitve,
   pripravljen, // "Na vrsti je X — tapni START"
-  igra, // teče čas, opisuje
+  igra, // teče čas
   krogKonec, // rezultat kroga
   konec, // končna lestvica
 }
@@ -17,9 +19,9 @@ class TabooStanje {
   const TabooStanje({
     required this.faza,
     required this.nastavitve,
-    this.kartice = const [],
-    this.karticaIndex = 0,
+    this.kartica,
     this.trenutniIgralec = 0,
+    this.krog = 0,
     this.tocke = const [],
     this.uganjeneVKrogu = 0,
     this.preskoceneVKrogu = 0,
@@ -27,54 +29,40 @@ class TabooStanje {
 
   final TabooFaza faza;
   final TabooNastavitve nastavitve;
+  final TabooKartica? kartica;
 
-  /// Premešan kupček kartic za celotno igro.
-  final List<TabooKartica> kartice;
-  final int karticaIndex;
-
-  /// Kdo trenutno opisuje.
+  /// Kdo (ali katera ekipa) je na vrsti.
   final int trenutniIgralec;
 
-  /// Točke po igralcih.
+  /// Kateri krog (0-osnovan) teče.
+  final int krog;
   final List<int> tocke;
-
   final int uganjeneVKrogu;
   final int preskoceneVKrogu;
 
-  TabooKartica? get trenutnaKartica =>
-      kartice.isEmpty ? null : kartice[karticaIndex % kartice.length];
-
   String get trenutnoIme => nastavitve.imeZa(trenutniIgralec);
 
-  bool get jeZadnjiIgralec =>
-      trenutniIgralec + 1 >= nastavitve.steviloIgralcev;
+  bool get jeZadnji =>
+      trenutniIgralec + 1 >= nastavitve.steviloIgralcev &&
+      krog + 1 >= nastavitve.steviloKrogov;
 
-  List<int> get zmagovalci {
-    if (tocke.isEmpty) return const [];
-    final najvec = tocke.reduce(max);
-    if (najvec == 0) return const [];
-    return [
-      for (var i = 0; i < tocke.length; i++)
-        if (tocke[i] == najvec) i,
-    ];
-  }
+  List<int> get zmagovalci => najboljsi(tocke);
 
   TabooStanje kopija({
     TabooFaza? faza,
-    TabooNastavitve? nastavitve,
-    List<TabooKartica>? kartice,
-    int? karticaIndex,
+    TabooKartica? kartica,
     int? trenutniIgralec,
+    int? krog,
     List<int>? tocke,
     int? uganjeneVKrogu,
     int? preskoceneVKrogu,
   }) {
     return TabooStanje(
       faza: faza ?? this.faza,
-      nastavitve: nastavitve ?? this.nastavitve,
-      kartice: kartice ?? this.kartice,
-      karticaIndex: karticaIndex ?? this.karticaIndex,
+      nastavitve: nastavitve,
+      kartica: kartica ?? this.kartica,
       trenutniIgralec: trenutniIgralec ?? this.trenutniIgralec,
+      krog: krog ?? this.krog,
       tocke: tocke ?? this.tocke,
       uganjeneVKrogu: uganjeneVKrogu ?? this.uganjeneVKrogu,
       preskoceneVKrogu: preskoceneVKrogu ?? this.preskoceneVKrogu,
@@ -83,57 +71,60 @@ class TabooStanje {
 }
 
 class TabooController extends StateNotifier<TabooStanje> {
-  TabooController()
-      : super(const TabooStanje(
-          faza: TabooFaza.nastavitve,
-          nastavitve: TabooNastavitve(),
-        ));
+  TabooController({
+    TabooNastavitve zacetne = const TabooNastavitve(),
+    Random? random,
+  })  : _random = random ?? Random(),
+        super(TabooStanje(faza: TabooFaza.nastavitve, nastavitve: zacetne));
 
-  final Random _random = Random();
+  final Random _random;
+  late final Kupcki<int, TabooKartica> _kupcki = Kupcki(_random);
+  Kupcek<TabooKartica>? _kupcek;
 
   void posodobiNastavitve(TabooNastavitve n) {
-    state = state.kopija(nastavitve: n);
+    state = TabooStanje(faza: state.faza, nastavitve: n);
   }
 
-  /// Pripravi igro: premeša kartice, ponastavi točke, prvi igralec na vrsti.
-  void zacni(List<TabooKartica> vseKartice) {
-    final premesane = [...vseKartice]..shuffle(_random);
-    state = state.kopija(
+  /// Pripravi igro: ponastavi točke, prvi na vrsti. Kartice se med igrami
+  /// ne ponavljajo, dokler ne pridejo na vrsto vse.
+  void zacni(List<TabooKartica> vseKartice, List<String> imena) {
+    _kupcek = _kupcki.za(0, vseKartice);
+    final n = state.nastavitve.kopija(imena: imena);
+    state = TabooStanje(
       faza: TabooFaza.pripravljen,
-      kartice: premesane,
-      karticaIndex: 0,
-      trenutniIgralec: 0,
-      tocke: List<int>.filled(state.nastavitve.steviloIgralcev, 0),
-      uganjeneVKrogu: 0,
-      preskoceneVKrogu: 0,
+      nastavitve: n,
+      tocke: List<int>.filled(n.steviloIgralcev, 0),
     );
   }
 
-  /// Igralec je pripravljen — začne se odštevanje.
+  /// Igralec je pripravljen — prva kartica, čas začne teči.
   void zacniKrog() {
     state = state.kopija(
       faza: TabooFaza.igra,
+      kartica: _kupcek!.vleci(),
       uganjeneVKrogu: 0,
       preskoceneVKrogu: 0,
     );
   }
 
-  /// Ekipa je uganila besedo (+1 točka opisovalcu).
+  /// Beseda je uganjena (+1 točka tistemu, ki je na vrsti).
   void uganili() {
+    if (state.faza != TabooFaza.igra) return;
     final nove = [...state.tocke];
     nove[state.trenutniIgralec]++;
     state = state.kopija(
       tocke: nove,
       uganjeneVKrogu: state.uganjeneVKrogu + 1,
-      karticaIndex: state.karticaIndex + 1,
+      kartica: _kupcek!.vleci(),
     );
   }
 
-  /// Kartico preskočimo (brez točke).
+  /// Kartica se preskoči (brez točke).
   void preskoci() {
+    if (state.faza != TabooFaza.igra) return;
     state = state.kopija(
       preskoceneVKrogu: state.preskoceneVKrogu + 1,
-      karticaIndex: state.karticaIndex + 1,
+      kartica: _kupcek!.vleci(),
     );
   }
 
@@ -145,19 +136,21 @@ class TabooController extends StateNotifier<TabooStanje> {
 
   /// Naprej na naslednjega igralca ali na končno lestvico.
   void naslednjiIgralec() {
-    if (state.jeZadnjiIgralec) {
+    if (state.jeZadnji) {
       state = state.kopija(faza: TabooFaza.konec);
-    } else {
-      state = state.kopija(
-        faza: TabooFaza.pripravljen,
-        trenutniIgralec: state.trenutniIgralec + 1,
-        uganjeneVKrogu: 0,
-        preskoceneVKrogu: 0,
-      );
+      return;
     }
+    final naslednji =
+        (state.trenutniIgralec + 1) % state.nastavitve.steviloIgralcev;
+    state = state.kopija(
+      faza: TabooFaza.pripravljen,
+      trenutniIgralec: naslednji,
+      krog: naslednji == 0 ? state.krog + 1 : state.krog,
+    );
   }
 
-  void ponovi(List<TabooKartica> vseKartice) => zacni(vseKartice);
+  void ponovi(List<TabooKartica> vseKartice) =>
+      zacni(vseKartice, state.nastavitve.imena);
 
   void ponastavi() {
     state = TabooStanje(
@@ -170,4 +163,15 @@ class TabooController extends StateNotifier<TabooStanje> {
 final tabooControllerProvider =
     StateNotifierProvider<TabooController, TabooStanje>((ref) {
   return TabooController();
+});
+
+final pantomimaControllerProvider =
+    StateNotifierProvider<TabooController, TabooStanje>((ref) {
+  return TabooController(
+    zacetne: const TabooNastavitve(
+      steviloIgralcev: 2,
+      sekundeNaKrog: 60,
+      steviloKrogov: 3,
+    ),
+  );
 });

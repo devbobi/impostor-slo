@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../state/bomba_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ozadje.dart';
+import '../widgets/skupno.dart';
 
 class BombaIgraScreen extends ConsumerStatefulWidget {
   const BombaIgraScreen({super.key});
@@ -77,19 +79,8 @@ class _BombaIgraScreenState extends ConsumerState<BombaIgraScreen>
     final barva = AppTheme.barvaIgralca(stanje.trenutniIndex);
 
     return Scaffold(
-      body: AnimatedContainer(
-        duration: const Duration(milliseconds: 400),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color.lerp(AppTheme.ozadje, barva, 0.30)!,
-              AppTheme.ozadje,
-              Color.lerp(AppTheme.ozadje, barva, 0.16)!,
-            ],
-          ),
-        ),
+      body: Ozadje(
+        barva: barva,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -156,10 +147,7 @@ class _BombaIgraScreenState extends ConsumerState<BombaIgraScreen>
                     stanje.trenutnoIme,
                     key: ValueKey(stanje.trenutniIndex),
                     textAlign: TextAlign.center,
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium
-                        ?.copyWith(
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.w900,
                           color: barva,
                         ),
@@ -172,14 +160,11 @@ class _BombaIgraScreenState extends ConsumerState<BombaIgraScreen>
                   style: TextStyle(color: AppTheme.besediloTiho),
                 ),
                 const Spacer(),
-                ElevatedButton(
+                GlavniGumb(
+                  besedilo: 'PODAJ NAPREJ 💣',
+                  barva: barva,
                   onPressed: _podaj,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: barva,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size.fromHeight(72),
-                  ),
-                  child: const Text('PODAJ NAPREJ 💣'),
+                  visina: 80,
                 ),
                 const SizedBox(height: 28),
               ],

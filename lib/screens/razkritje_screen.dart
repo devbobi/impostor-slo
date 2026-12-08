@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/igralec.dart';
 import '../state/igra_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ozadje.dart';
 
 /// Višina območja karte v pikslih (za izračun poteka poteg -> pokuk).
 const double _kartaVisina = 380;
@@ -105,20 +106,8 @@ class _RazkritjeScreenState extends ConsumerState<RazkritjeScreen>
     return Scaffold(
       // Ozadje se animirano obarva v barvo trenutnega igralca -> ob prehodu
       // je takoj vidno, da je na vrsti nekdo drug.
-      body: AnimatedContainer(
-        duration: const Duration(milliseconds: 450),
-        curve: Curves.easeOut,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color.lerp(AppTheme.ozadje, barva, 0.30)!,
-              AppTheme.ozadje,
-              Color.lerp(AppTheme.ozadje, barva, 0.16)!,
-            ],
-          ),
-        ),
+      body: Ozadje(
+        barva: barva,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -144,11 +133,10 @@ class _RazkritjeScreenState extends ConsumerState<RazkritjeScreen>
                     igralec.prikazniIme,
                     key: ValueKey(index),
                     textAlign: TextAlign.center,
-                    style:
-                        Theme.of(context).textTheme.headlineMedium?.copyWith(
-                              fontWeight: FontWeight.w900,
-                              color: barva,
-                            ),
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w900,
+                          color: barva,
+                        ),
                   ),
                 ),
                 const Spacer(),
@@ -157,7 +145,10 @@ class _RazkritjeScreenState extends ConsumerState<RazkritjeScreen>
                   barva: barva,
                   index: index,
                   igralec: igralec,
-                  beseda: stanje.skrivnaBeseda ?? '',
+                  beseda: igralec.jeImpostor && stanje.besedaVsiljivca != null
+                      ? stanje.besedaVsiljivca!
+                      : stanje.skrivnaBeseda ?? '',
+                  tihiVsiljivec: stanje.besedaVsiljivca != null,
                   kategorijaIme: stanje.kategorija?.ime ?? '',
                   impostorViDiNamig: stanje.nastavitve.impostorViDiNamig,
                   onPoteg: _posodobiPoteg,
@@ -244,6 +235,7 @@ class _PokukKarta extends StatelessWidget {
     required this.beseda,
     required this.kategorijaIme,
     required this.impostorViDiNamig,
+    required this.tihiVsiljivec,
     required this.onPoteg,
     required this.onSpusti,
   });
@@ -255,6 +247,7 @@ class _PokukKarta extends StatelessWidget {
   final String beseda;
   final String kategorijaIme;
   final bool impostorViDiNamig;
+  final bool tihiVsiljivec;
   final ValueChanged<double> onPoteg;
   final VoidCallback onSpusti;
 
@@ -276,6 +269,7 @@ class _PokukKarta extends StatelessWidget {
                   beseda: beseda,
                   kategorijaIme: kategorijaIme,
                   impostorViDiNamig: impostorViDiNamig,
+                  tihiVsiljivec: tihiVsiljivec,
                 ),
               ),
               Positioned(
@@ -381,16 +375,18 @@ class _Vsebina extends StatelessWidget {
     required this.beseda,
     required this.kategorijaIme,
     required this.impostorViDiNamig,
+    required this.tihiVsiljivec,
   });
 
   final Igralec igralec;
   final String beseda;
   final String kategorijaIme;
   final bool impostorViDiNamig;
+  final bool tihiVsiljivec;
 
   @override
   Widget build(BuildContext context) {
-    if (igralec.jeImpostor) {
+    if (igralec.jeImpostor && !tihiVsiljivec) {
       return _Okvir(
         barva: const Color(0xFF2A1420),
         obroba: AppTheme.nevarnost,
@@ -398,7 +394,7 @@ class _Vsebina extends StatelessWidget {
           const Text('🕵️', style: TextStyle(fontSize: 64)),
           const SizedBox(height: 12),
           const Text(
-            'TI SI IMPOSTOR',
+            'TI SI VSILJIVEC',
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w900,
@@ -440,7 +436,7 @@ class _Vsebina extends StatelessWidget {
           beseda,
           textAlign: TextAlign.center,
           style: const TextStyle(
-            fontSize: 30,
+            fontSize: 34,
             fontWeight: FontWeight.w900,
             color: AppTheme.besedilo,
           ),

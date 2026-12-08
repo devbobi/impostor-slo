@@ -30,9 +30,8 @@ class IgraLogika {
     final impostorIndeksi = vsiIndeksi.take(steviloImpostorjev).toSet();
 
     return List<Igralec>.generate(steviloIgralcev, (i) {
-      final vneseno = (imena != null && i < imena.length)
-          ? imena[i].trim()
-          : '';
+      final vneseno =
+          (imena != null && i < imena.length) ? imena[i].trim() : '';
       return Igralec(
         stevilka: i + 1,
         vloga: impostorIndeksi.contains(i) ? Vloga.impostor : Vloga.navadni,

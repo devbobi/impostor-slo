@@ -1,8 +1,8 @@
 name: impostor_slo
-description: "Impostor SLO - družabna party igra tipa social deduction v slovenščini."
+description: "Podaj naprej - družabne igre za en telefon v slovenščini."
 publish_to: "none"
 
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -11,9 +11,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.6
   flutter_riverpod: ^2.5.1
   sensors_plus: ^6.1.1
+  shared_preferences: ^2.5.6
+  wakelock_plus: ">=1.3.0 <1.5.0"
 
 dev_dependencies:
   flutter_test:
@@ -24,10 +25,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/data/besede.json
-    - assets/data/teme.json
-    - assets/data/trditve.json
-    - assets/data/taboo.json
+    - assets/data/
 
 flutter_launcher_icons:
   android: true

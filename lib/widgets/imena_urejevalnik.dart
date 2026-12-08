@@ -1,60 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../state/aplikacija.dart';
 import '../theme/app_theme.dart';
+import 'skupno.dart';
 
-/// Urejevalnik neobveznih imen igralcev. Sam upravlja polja glede na
-/// število igralcev in ob vsaki spremembi sporoči celoten seznam navzgor.
-class ImenaUrejevalnik extends StatefulWidget {
-  const ImenaUrejevalnik({
-    super.key,
-    required this.steviloIgralcev,
-    required this.imena,
-    required this.onSpremeni,
-  });
+/// Neobvezna imena igralcev. Imena so skupna vsem igram in se shranijo,
+/// zato jih vpišeš samo enkrat.
+class ImenaUrejevalnik extends ConsumerStatefulWidget {
+  const ImenaUrejevalnik({super.key, required this.steviloIgralcev});
 
   final int steviloIgralcev;
-  final List<String> imena;
-  final ValueChanged<List<String>> onSpremeni;
 
   @override
-  State<ImenaUrejevalnik> createState() => _ImenaUrejevalnikState();
+  ConsumerState<ImenaUrejevalnik> createState() => _ImenaUrejevalnikState();
 }
 
-class _ImenaUrejevalnikState extends State<ImenaUrejevalnik> {
-  late List<TextEditingController> _ctrl;
+class _ImenaUrejevalnikState extends ConsumerState<ImenaUrejevalnik> {
+  final List<TextEditingController> _ctrl = [];
 
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = List.generate(
-      widget.steviloIgralcev,
-      (i) => TextEditingController(
-        text: i < widget.imena.length ? widget.imena[i] : '',
-      ),
-    );
-  }
-
-  @override
-  void didUpdateWidget(ImenaUrejevalnik oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.steviloIgralcev != _ctrl.length) {
-      _uskladiKolicino(widget.steviloIgralcev);
+  TextEditingController _za(int i) {
+    while (_ctrl.length <= i) {
+      final imena = ref.read(aplikacijaProvider).imena;
+      final j = _ctrl.length;
+      _ctrl.add(TextEditingController(text: j < imena.length ? imena[j] : ''));
     }
-  }
-
-  void _uskladiKolicino(int novo) {
-    if (novo > _ctrl.length) {
-      for (var i = _ctrl.length; i < novo; i++) {
-        _ctrl.add(TextEditingController(
-          text: i < widget.imena.length ? widget.imena[i] : '',
-        ));
-      }
-    } else if (novo < _ctrl.length) {
-      for (var i = _ctrl.length - 1; i >= novo; i--) {
-        _ctrl[i].dispose();
-        _ctrl.removeAt(i);
-      }
-    }
+    return _ctrl[i];
   }
 
   @override
@@ -65,15 +36,17 @@ class _ImenaUrejevalnikState extends State<ImenaUrejevalnik> {
     super.dispose();
   }
 
-  void _javiSpremembo() {
-    widget.onSpremeni(_ctrl.map((c) => c.text).toList());
-  }
-
   @override
   Widget build(BuildContext context) {
+    final controller = ref.read(aplikacijaProvider.notifier);
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < _ctrl.length; i++)
+        const Razdelek(
+          'Imena igralcev',
+          pojasnilo: 'Neobvezno. Imena se shranijo in veljajo za vse igre.',
+        ),
+        for (var i = 0; i < widget.steviloIgralcev; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Row(
@@ -98,12 +71,17 @@ class _ImenaUrejevalnikState extends State<ImenaUrejevalnik> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: TextField(
-                    controller: _ctrl[i],
+                    controller: _za(i),
                     textCapitalization: TextCapitalization.words,
+                    textInputAction: i + 1 < widget.steviloIgralcev
+                        ? TextInputAction.next
+                        : TextInputAction.done,
+                    maxLength: 16,
                     style: const TextStyle(color: AppTheme.besedilo),
-                    onChanged: (_) => _javiSpremembo(),
+                    onChanged: (t) => controller.nastaviIme(i, t),
                     decoration: InputDecoration(
                       isDense: true,
+                      counterText: '',
                       hintText: 'Igralec ${i + 1}',
                       hintStyle: const TextStyle(color: AppTheme.besediloTiho),
                       filled: true,

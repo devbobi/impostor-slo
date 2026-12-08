@@ -1,51 +1,1576 @@
 {
-  "razlicica": 1,
+  "razlicica": 2,
   "jezik": "sl",
   "kartice": [
-    { "beseda": "Pica", "prepovedane": ["testo", "sir", "Italija", "peč", "salama"] },
-    { "beseda": "Šola", "prepovedane": ["učitelj", "učenec", "razred", "pouk", "ocena"] },
-    { "beseda": "Telefon", "prepovedane": ["klicati", "mobitel", "zaslon", "aplikacija", "SMS"] },
-    { "beseda": "Morje", "prepovedane": ["voda", "plaža", "sol", "valovi", "kopanje"] },
-    { "beseda": "Zdravnik", "prepovedane": ["bolnišnica", "bolezen", "pacient", "zdravilo", "bela halja"] },
-    { "beseda": "Nogomet", "prepovedane": ["žoga", "gol", "igrišče", "vratar", "šport"] },
-    { "beseda": "Kava", "prepovedane": ["pijača", "skodelica", "zjutraj", "kofein", "grenko"] },
-    { "beseda": "Snežak", "prepovedane": ["sneg", "zima", "korenček", "mrzlo", "kepa"] },
-    { "beseda": "Avtobus", "prepovedane": ["prevoz", "postaja", "voznik", "potnik", "vozovnica"] },
-    { "beseda": "Mačka", "prepovedane": ["žival", "mijav", "miš", "hišni ljubljenček", "pes"] },
-    { "beseda": "Knjižnica", "prepovedane": ["knjiga", "branje", "tišina", "izposoja", "police"] },
-    { "beseda": "Rojstni dan", "prepovedane": ["torta", "svečke", "darilo", "praznovanje", "leta"] },
-    { "beseda": "Dež", "prepovedane": ["voda", "dežnik", "oblak", "mokro", "vreme"] },
-    { "beseda": "Gasilec", "prepovedane": ["ogenj", "voda", "rešiti", "cisterna", "čelada"] },
-    { "beseda": "Kolo", "prepovedane": ["voziti", "pedala", "dve kolesi", "veriga", "šport"] },
-    { "beseda": "Gora", "prepovedane": ["visoko", "vrh", "planinec", "Triglav", "hribi"] },
-    { "beseda": "Sladoled", "prepovedane": ["mrzlo", "poletje", "kepica", "korneti", "sladko"] },
-    { "beseda": "Ura", "prepovedane": ["čas", "minute", "kazalec", "roka", "tiktak"] },
-    { "beseda": "Kino", "prepovedane": ["film", "platno", "kokice", "vstopnica", "dvorana"] },
-    { "beseda": "Zobozdravnik", "prepovedane": ["zob", "vrtalka", "bolečina", "usta", "luknja"] },
-    { "beseda": "Sonce", "prepovedane": ["vroče", "svetloba", "nebo", "poletje", "zvezda"] },
-    { "beseda": "Računalnik", "prepovedane": ["tipkovnica", "zaslon", "miška", "internet", "program"] },
-    { "beseda": "Vlak", "prepovedane": ["tiri", "postaja", "lokomotiva", "potnik", "prevoz"] },
-    { "beseda": "Med", "prepovedane": ["čebela", "sladko", "panj", "lepljivo", "kozarec"] },
-    { "beseda": "Grad", "prepovedane": ["kralj", "srednji vek", "stolp", "obzidje", "vitez"] },
-    { "beseda": "Slon", "prepovedane": ["rilec", "velik", "Afrika", "žival", "siva"] },
-    { "beseda": "Frizer", "prepovedane": ["lasje", "škarje", "striženje", "salon", "brisanje"] },
-    { "beseda": "Poletje", "prepovedane": ["vroče", "počitnice", "morje", "sonce", "letni čas"] },
-    { "beseda": "Zemljevid", "prepovedane": ["pot", "navigacija", "država", "risba", "izgubiti"] },
-    { "beseda": "Kuhar", "prepovedane": ["hrana", "kuhinja", "restavracija", "recept", "kapa"] },
-    { "beseda": "Luna", "prepovedane": ["noč", "nebo", "zvezde", "okrogla", "astronavt"] },
-    { "beseda": "Ključ", "prepovedane": ["vrata", "ključavnica", "odkleniti", "žep", "hiša"] },
-    { "beseda": "Trgovina", "prepovedane": ["nakup", "denar", "blagajna", "izdelki", "voziček"] },
-    { "beseda": "Pes", "prepovedane": ["lajati", "žival", "mačka", "sprehod", "kost"] },
-    { "beseda": "Nogavica", "prepovedane": ["noga", "čevelj", "oblačilo", "par", "obleči"] },
-    { "beseda": "Letalo", "prepovedane": ["leteti", "nebo", "pilot", "letališče", "krila"] },
-    { "beseda": "Čokolada", "prepovedane": ["sladko", "kakav", "tablica", "sladkarija", "rjava"] },
-    { "beseda": "Ogledalo", "prepovedane": ["odsev", "gledati", "steklo", "kopalnica", "sebe"] },
-    { "beseda": "Policist", "prepovedane": ["zakon", "lopov", "uniforma", "aretirati", "kazen"] },
-    { "beseda": "Dedek Mraz", "prepovedane": ["darila", "december", "brada", "otroci", "praznik"] },
-    { "beseda": "Postelja", "prepovedane": ["spati", "spalnica", "odeja", "blazina", "noč"] },
-    { "beseda": "Gozd", "prepovedane": ["drevo", "narava", "sprehod", "listje", "žival"] },
-    { "beseda": "Fotoaparat", "prepovedane": ["slika", "fotografija", "objektiv", "posneti", "spomin"] },
-    { "beseda": "Pošta", "prepovedane": ["pismo", "paket", "znamka", "poštar", "nabiralnik"] },
-    { "beseda": "Bolnica", "prepovedane": ["zdravnik", "bolezen", "sestra", "postelja", "reševalec"] }
+    {
+      "beseda": "Pica",
+      "prepovedane": [
+        "testo",
+        "sir",
+        "Italija",
+        "peč",
+        "salama"
+      ]
+    },
+    {
+      "beseda": "Šola",
+      "prepovedane": [
+        "učitelj",
+        "učenec",
+        "razred",
+        "pouk",
+        "ocena"
+      ]
+    },
+    {
+      "beseda": "Telefon",
+      "prepovedane": [
+        "klicati",
+        "mobitel",
+        "zaslon",
+        "aplikacija",
+        "SMS"
+      ]
+    },
+    {
+      "beseda": "Morje",
+      "prepovedane": [
+        "voda",
+        "plaža",
+        "sol",
+        "valovi",
+        "kopanje"
+      ]
+    },
+    {
+      "beseda": "Zdravnik",
+      "prepovedane": [
+        "bolnišnica",
+        "bolezen",
+        "pacient",
+        "zdravilo",
+        "bela halja"
+      ]
+    },
+    {
+      "beseda": "Nogomet",
+      "prepovedane": [
+        "žoga",
+        "gol",
+        "igrišče",
+        "vratar",
+        "šport"
+      ]
+    },
+    {
+      "beseda": "Kava",
+      "prepovedane": [
+        "pijača",
+        "skodelica",
+        "zjutraj",
+        "kofein",
+        "grenko"
+      ]
+    },
+    {
+      "beseda": "Snežak",
+      "prepovedane": [
+        "sneg",
+        "zima",
+        "korenček",
+        "mrzlo",
+        "kepa"
+      ]
+    },
+    {
+      "beseda": "Avtobus",
+      "prepovedane": [
+        "prevoz",
+        "postaja",
+        "voznik",
+        "potnik",
+        "vozovnica"
+      ]
+    },
+    {
+      "beseda": "Mačka",
+      "prepovedane": [
+        "žival",
+        "mijav",
+        "miš",
+        "hišni ljubljenček",
+        "pes"
+      ]
+    },
+    {
+      "beseda": "Knjižnica",
+      "prepovedane": [
+        "knjiga",
+        "branje",
+        "tišina",
+        "izposoja",
+        "police"
+      ]
+    },
+    {
+      "beseda": "Rojstni dan",
+      "prepovedane": [
+        "torta",
+        "svečke",
+        "darilo",
+        "praznovanje",
+        "leta"
+      ]
+    },
+    {
+      "beseda": "Dež",
+      "prepovedane": [
+        "voda",
+        "dežnik",
+        "oblak",
+        "mokro",
+        "vreme"
+      ]
+    },
+    {
+      "beseda": "Gasilec",
+      "prepovedane": [
+        "ogenj",
+        "voda",
+        "rešiti",
+        "cisterna",
+        "čelada"
+      ]
+    },
+    {
+      "beseda": "Kolo",
+      "prepovedane": [
+        "voziti",
+        "pedala",
+        "dve kolesi",
+        "veriga",
+        "šport"
+      ]
+    },
+    {
+      "beseda": "Gora",
+      "prepovedane": [
+        "visoko",
+        "vrh",
+        "planinec",
+        "Triglav",
+        "hribi"
+      ]
+    },
+    {
+      "beseda": "Sladoled",
+      "prepovedane": [
+        "mrzlo",
+        "poletje",
+        "kepica",
+        "korneti",
+        "sladko"
+      ]
+    },
+    {
+      "beseda": "Ura",
+      "prepovedane": [
+        "čas",
+        "minute",
+        "kazalec",
+        "roka",
+        "tiktak"
+      ]
+    },
+    {
+      "beseda": "Kino",
+      "prepovedane": [
+        "film",
+        "platno",
+        "kokice",
+        "vstopnica",
+        "dvorana"
+      ]
+    },
+    {
+      "beseda": "Zobozdravnik",
+      "prepovedane": [
+        "zob",
+        "vrtalka",
+        "bolečina",
+        "usta",
+        "luknja"
+      ]
+    },
+    {
+      "beseda": "Sonce",
+      "prepovedane": [
+        "vroče",
+        "svetloba",
+        "nebo",
+        "poletje",
+        "zvezda"
+      ]
+    },
+    {
+      "beseda": "Računalnik",
+      "prepovedane": [
+        "tipkovnica",
+        "zaslon",
+        "miška",
+        "internet",
+        "program"
+      ]
+    },
+    {
+      "beseda": "Vlak",
+      "prepovedane": [
+        "tiri",
+        "postaja",
+        "lokomotiva",
+        "potnik",
+        "prevoz"
+      ]
+    },
+    {
+      "beseda": "Med",
+      "prepovedane": [
+        "čebela",
+        "sladko",
+        "panj",
+        "lepljivo",
+        "kozarec"
+      ]
+    },
+    {
+      "beseda": "Grad",
+      "prepovedane": [
+        "kralj",
+        "srednji vek",
+        "stolp",
+        "obzidje",
+        "vitez"
+      ]
+    },
+    {
+      "beseda": "Slon",
+      "prepovedane": [
+        "rilec",
+        "velik",
+        "Afrika",
+        "žival",
+        "siva"
+      ]
+    },
+    {
+      "beseda": "Frizer",
+      "prepovedane": [
+        "lasje",
+        "škarje",
+        "striženje",
+        "salon",
+        "brisanje"
+      ]
+    },
+    {
+      "beseda": "Poletje",
+      "prepovedane": [
+        "vroče",
+        "počitnice",
+        "morje",
+        "sonce",
+        "letni čas"
+      ]
+    },
+    {
+      "beseda": "Zemljevid",
+      "prepovedane": [
+        "pot",
+        "navigacija",
+        "država",
+        "risba",
+        "izgubiti"
+      ]
+    },
+    {
+      "beseda": "Kuhar",
+      "prepovedane": [
+        "hrana",
+        "kuhinja",
+        "restavracija",
+        "recept",
+        "kapa"
+      ]
+    },
+    {
+      "beseda": "Luna",
+      "prepovedane": [
+        "noč",
+        "nebo",
+        "zvezde",
+        "okrogla",
+        "astronavt"
+      ]
+    },
+    {
+      "beseda": "Ključ",
+      "prepovedane": [
+        "vrata",
+        "ključavnica",
+        "odkleniti",
+        "žep",
+        "hiša"
+      ]
+    },
+    {
+      "beseda": "Trgovina",
+      "prepovedane": [
+        "nakup",
+        "denar",
+        "blagajna",
+        "izdelki",
+        "voziček"
+      ]
+    },
+    {
+      "beseda": "Pes",
+      "prepovedane": [
+        "lajati",
+        "žival",
+        "mačka",
+        "sprehod",
+        "kost"
+      ]
+    },
+    {
+      "beseda": "Nogavica",
+      "prepovedane": [
+        "noga",
+        "čevelj",
+        "oblačilo",
+        "par",
+        "obleči"
+      ]
+    },
+    {
+      "beseda": "Letalo",
+      "prepovedane": [
+        "leteti",
+        "nebo",
+        "pilot",
+        "letališče",
+        "krila"
+      ]
+    },
+    {
+      "beseda": "Čokolada",
+      "prepovedane": [
+        "sladko",
+        "kakav",
+        "tablica",
+        "sladkarija",
+        "rjava"
+      ]
+    },
+    {
+      "beseda": "Ogledalo",
+      "prepovedane": [
+        "odsev",
+        "gledati",
+        "steklo",
+        "kopalnica",
+        "sebe"
+      ]
+    },
+    {
+      "beseda": "Policist",
+      "prepovedane": [
+        "zakon",
+        "lopov",
+        "uniforma",
+        "aretirati",
+        "kazen"
+      ]
+    },
+    {
+      "beseda": "Dedek Mraz",
+      "prepovedane": [
+        "darila",
+        "december",
+        "brada",
+        "otroci",
+        "praznik"
+      ]
+    },
+    {
+      "beseda": "Postelja",
+      "prepovedane": [
+        "spati",
+        "spalnica",
+        "odeja",
+        "blazina",
+        "noč"
+      ]
+    },
+    {
+      "beseda": "Gozd",
+      "prepovedane": [
+        "drevo",
+        "narava",
+        "sprehod",
+        "listje",
+        "žival"
+      ]
+    },
+    {
+      "beseda": "Fotoaparat",
+      "prepovedane": [
+        "slika",
+        "fotografija",
+        "objektiv",
+        "posneti",
+        "spomin"
+      ]
+    },
+    {
+      "beseda": "Pošta",
+      "prepovedane": [
+        "pismo",
+        "paket",
+        "znamka",
+        "poštar",
+        "nabiralnik"
+      ]
+    },
+    {
+      "beseda": "Burek",
+      "prepovedane": [
+        "sir",
+        "meso",
+        "Bosna",
+        "testo",
+        "pekarna"
+      ]
+    },
+    {
+      "beseda": "Potica",
+      "prepovedane": [
+        "orehi",
+        "praznik",
+        "babica",
+        "pecivo",
+        "velika noč"
+      ]
+    },
+    {
+      "beseda": "Kranjska klobasa",
+      "prepovedane": [
+        "meso",
+        "gorčica",
+        "Kranj",
+        "hrenovka",
+        "kuhati"
+      ]
+    },
+    {
+      "beseda": "Bled",
+      "prepovedane": [
+        "jezero",
+        "otok",
+        "kremšnita",
+        "grad",
+        "čoln"
+      ]
+    },
+    {
+      "beseda": "Triglav",
+      "prepovedane": [
+        "gora",
+        "vrh",
+        "Aljažev stolp",
+        "planinec",
+        "najvišji"
+      ]
+    },
+    {
+      "beseda": "Ljubljana",
+      "prepovedane": [
+        "prestolnica",
+        "Ljubljanica",
+        "zmaj",
+        "grad",
+        "mesto"
+      ]
+    },
+    {
+      "beseda": "Morski pes",
+      "prepovedane": [
+        "zobje",
+        "ocean",
+        "riba",
+        "napad",
+        "plavut"
+      ]
+    },
+    {
+      "beseda": "Pingvin",
+      "prepovedane": [
+        "led",
+        "ptica",
+        "Antarktika",
+        "črno-bel",
+        "frak"
+      ]
+    },
+    {
+      "beseda": "Žirafa",
+      "prepovedane": [
+        "vrat",
+        "dolg",
+        "Afrika",
+        "lisa",
+        "visoka"
+      ]
+    },
+    {
+      "beseda": "Kača",
+      "prepovedane": [
+        "plaziti",
+        "strup",
+        "siktati",
+        "dolga",
+        "zmaj"
+      ]
+    },
+    {
+      "beseda": "Pajek",
+      "prepovedane": [
+        "mreža",
+        "noge",
+        "osem",
+        "muha",
+        "strah"
+      ]
+    },
+    {
+      "beseda": "Čebela",
+      "prepovedane": [
+        "med",
+        "pik",
+        "panj",
+        "cvet",
+        "rumena"
+      ]
+    },
+    {
+      "beseda": "Metulj",
+      "prepovedane": [
+        "krila",
+        "gosenica",
+        "barvit",
+        "leteti",
+        "cvet"
+      ]
+    },
+    {
+      "beseda": "Hobotnica",
+      "prepovedane": [
+        "lovke",
+        "osem",
+        "morje",
+        "črnilo",
+        "glava"
+      ]
+    },
+    {
+      "beseda": "Vampir",
+      "prepovedane": [
+        "kri",
+        "zobje",
+        "Drakula",
+        "noč",
+        "česen"
+      ]
+    },
+    {
+      "beseda": "Čarovnica",
+      "prepovedane": [
+        "metla",
+        "klobuk",
+        "urok",
+        "napoj",
+        "letati"
+      ]
+    },
+    {
+      "beseda": "Zombi",
+      "prepovedane": [
+        "mrtev",
+        "možgani",
+        "hoditi",
+        "film",
+        "okužen"
+      ]
+    },
+    {
+      "beseda": "Duh",
+      "prepovedane": [
+        "strašiti",
+        "bel",
+        "rjuha",
+        "hiša",
+        "umrl"
+      ]
+    },
+    {
+      "beseda": "Robot",
+      "prepovedane": [
+        "stroj",
+        "kovina",
+        "program",
+        "umeten",
+        "človek"
+      ]
+    },
+    {
+      "beseda": "Vesoljec",
+      "prepovedane": [
+        "Mars",
+        "NLP",
+        "zelen",
+        "planet",
+        "vesolje"
+      ]
+    },
+    {
+      "beseda": "Raketa",
+      "prepovedane": [
+        "vesolje",
+        "izstrelitev",
+        "Luna",
+        "astronavt",
+        "gorivo"
+      ]
+    },
+    {
+      "beseda": "Astronavt",
+      "prepovedane": [
+        "vesolje",
+        "Luna",
+        "skafander",
+        "raketa",
+        "NASA"
+      ]
+    },
+    {
+      "beseda": "Gusar",
+      "prepovedane": [
+        "ladja",
+        "zaklad",
+        "oko",
+        "papiga",
+        "morje"
+      ]
+    },
+    {
+      "beseda": "Vitez",
+      "prepovedane": [
+        "oklep",
+        "meč",
+        "konj",
+        "srednji vek",
+        "princesa"
+      ]
+    },
+    {
+      "beseda": "Princesa",
+      "prepovedane": [
+        "kralj",
+        "krona",
+        "grad",
+        "princ",
+        "pravljica"
+      ]
+    },
+    {
+      "beseda": "Zmaj",
+      "prepovedane": [
+        "ogenj",
+        "krila",
+        "Ljubljana",
+        "pošast",
+        "leteti"
+      ]
+    },
+    {
+      "beseda": "Čarovnik",
+      "prepovedane": [
+        "palica",
+        "urok",
+        "zajec",
+        "klobuk",
+        "trik"
+      ]
+    },
+    {
+      "beseda": "Klovn",
+      "prepovedane": [
+        "cirkus",
+        "nos",
+        "rdeč",
+        "smešen",
+        "šminka"
+      ]
+    },
+    {
+      "beseda": "Cirkus",
+      "prepovedane": [
+        "šotor",
+        "klovn",
+        "akrobat",
+        "žival",
+        "predstava"
+      ]
+    },
+    {
+      "beseda": "Pravljica",
+      "prepovedane": [
+        "zgodba",
+        "princesa",
+        "nekoč",
+        "otroci",
+        "knjiga"
+      ]
+    },
+    {
+      "beseda": "Božič",
+      "prepovedane": [
+        "december",
+        "drevo",
+        "darila",
+        "Jezus",
+        "jaslice"
+      ]
+    },
+    {
+      "beseda": "Velika noč",
+      "prepovedane": [
+        "jajca",
+        "zajec",
+        "pirhi",
+        "pomlad",
+        "potica"
+      ]
+    },
+    {
+      "beseda": "Silvestrovo",
+      "prepovedane": [
+        "ognjemet",
+        "polnoč",
+        "novo leto",
+        "odštevanje",
+        "zabava"
+      ]
+    },
+    {
+      "beseda": "Valentinovo",
+      "prepovedane": [
+        "ljubezen",
+        "srce",
+        "februar",
+        "rože",
+        "par"
+      ]
+    },
+    {
+      "beseda": "Poroka",
+      "prepovedane": [
+        "nevesta",
+        "ženin",
+        "prstan",
+        "obred",
+        "zabava"
+      ]
+    },
+    {
+      "beseda": "Počitnice",
+      "prepovedane": [
+        "šola",
+        "poletje",
+        "morje",
+        "prosto",
+        "potovanje"
+      ]
+    },
+    {
+      "beseda": "Kampiranje",
+      "prepovedane": [
+        "šotor",
+        "narava",
+        "ogenj",
+        "spalna vreča",
+        "kamp"
+      ]
+    },
+    {
+      "beseda": "Šotor",
+      "prepovedane": [
+        "kampiranje",
+        "spati",
+        "platno",
+        "narava",
+        "postaviti"
+      ]
+    },
+    {
+      "beseda": "Plaža",
+      "prepovedane": [
+        "pesek",
+        "morje",
+        "sonce",
+        "brisača",
+        "kopati"
+      ]
+    },
+    {
+      "beseda": "Sončna krema",
+      "prepovedane": [
+        "sonce",
+        "koža",
+        "opeklina",
+        "mazati",
+        "faktor"
+      ]
+    },
+    {
+      "beseda": "Kopalke",
+      "prepovedane": [
+        "plavanje",
+        "morje",
+        "poletje",
+        "obleči",
+        "bazen"
+      ]
+    },
+    {
+      "beseda": "Bazen",
+      "prepovedane": [
+        "voda",
+        "plavati",
+        "kopalke",
+        "skok",
+        "klor"
+      ]
+    },
+    {
+      "beseda": "Smučanje",
+      "prepovedane": [
+        "sneg",
+        "smuči",
+        "palice",
+        "hrib",
+        "žičnica"
+      ]
+    },
+    {
+      "beseda": "Kepanje",
+      "prepovedane": [
+        "sneg",
+        "kepa",
+        "metati",
+        "zima",
+        "igra"
+      ]
+    },
+    {
+      "beseda": "Drsanje",
+      "prepovedane": [
+        "led",
+        "drsalke",
+        "zima",
+        "drsališče",
+        "pirueta"
+      ]
+    },
+    {
+      "beseda": "Nogometaš",
+      "prepovedane": [
+        "žoga",
+        "gol",
+        "klub",
+        "igrišče",
+        "Messi"
+      ]
+    },
+    {
+      "beseda": "Košarka",
+      "prepovedane": [
+        "koš",
+        "žoga",
+        "Dončić",
+        "metati",
+        "NBA"
+      ]
+    },
+    {
+      "beseda": "Tenis",
+      "prepovedane": [
+        "lopar",
+        "žogica",
+        "mreža",
+        "igrišče",
+        "Wimbledon"
+      ]
+    },
+    {
+      "beseda": "Kolesar",
+      "prepovedane": [
+        "kolo",
+        "Pogačar",
+        "dirka",
+        "čelada",
+        "pedala"
+      ]
+    },
+    {
+      "beseda": "Olimpijske igre",
+      "prepovedane": [
+        "medalja",
+        "šport",
+        "krogi",
+        "vsake štiri leta",
+        "zlato"
+      ]
+    },
+    {
+      "beseda": "Medalja",
+      "prepovedane": [
+        "zlata",
+        "nagrada",
+        "prvo mesto",
+        "olimpijske",
+        "okrog vratu"
+      ]
+    },
+    {
+      "beseda": "Šah",
+      "prepovedane": [
+        "kralj",
+        "kraljica",
+        "figure",
+        "mat",
+        "šahovnica"
+      ]
+    },
+    {
+      "beseda": "Karte",
+      "prepovedane": [
+        "igra",
+        "as",
+        "mešati",
+        "kup",
+        "poker"
+      ]
+    },
+    {
+      "beseda": "Kocka",
+      "prepovedane": [
+        "šest",
+        "metati",
+        "pike",
+        "igra",
+        "Človek ne jezi se"
+      ]
+    },
+    {
+      "beseda": "Lego",
+      "prepovedane": [
+        "kocke",
+        "sestavljati",
+        "otroci",
+        "igrača",
+        "plastika"
+      ]
+    },
+    {
+      "beseda": "Igrača",
+      "prepovedane": [
+        "otroci",
+        "igrati",
+        "punčka",
+        "avto",
+        "trgovina"
+      ]
+    },
+    {
+      "beseda": "Punčka",
+      "prepovedane": [
+        "igrača",
+        "deklica",
+        "lasje",
+        "Barbie",
+        "obleka"
+      ]
+    },
+    {
+      "beseda": "Balon",
+      "prepovedane": [
+        "zrak",
+        "napihniti",
+        "poči",
+        "rojstni dan",
+        "leteti"
+      ]
+    },
+    {
+      "beseda": "Torta",
+      "prepovedane": [
+        "rojstni dan",
+        "sveče",
+        "sladka",
+        "smetana",
+        "kos"
+      ]
+    },
+    {
+      "beseda": "Sveča",
+      "prepovedane": [
+        "ogenj",
+        "vosek",
+        "prižgati",
+        "luč",
+        "torta"
+      ]
+    },
+    {
+      "beseda": "Darilo",
+      "prepovedane": [
+        "rojstni dan",
+        "papir",
+        "presenečenje",
+        "zavito",
+        "dati"
+      ]
+    },
+    {
+      "beseda": "Pismo",
+      "prepovedane": [
+        "pošta",
+        "ovojnica",
+        "pisati",
+        "znamka",
+        "poštar"
+      ]
+    },
+    {
+      "beseda": "Selfi",
+      "prepovedane": [
+        "fotografija",
+        "telefon",
+        "jaz",
+        "nasmeh",
+        "Instagram"
+      ]
+    },
+    {
+      "beseda": "Instagram",
+      "prepovedane": [
+        "fotografija",
+        "objava",
+        "sledilci",
+        "všeček",
+        "zgodba"
+      ]
+    },
+    {
+      "beseda": "TikTok",
+      "prepovedane": [
+        "video",
+        "ples",
+        "kratek",
+        "aplikacija",
+        "trend"
+      ]
+    },
+    {
+      "beseda": "YouTube",
+      "prepovedane": [
+        "video",
+        "kanal",
+        "naročnina",
+        "gledati",
+        "youtuber"
+      ]
+    },
+    {
+      "beseda": "Geslo",
+      "prepovedane": [
+        "skrivno",
+        "vpis",
+        "račun",
+        "črke",
+        "pozabiti"
+      ]
+    },
+    {
+      "beseda": "Polnilec",
+      "prepovedane": [
+        "baterija",
+        "telefon",
+        "kabel",
+        "vtičnica",
+        "prazna"
+      ]
+    },
+    {
+      "beseda": "Slušalke",
+      "prepovedane": [
+        "ušesa",
+        "glasba",
+        "poslušati",
+        "brezžične",
+        "zvok"
+      ]
+    },
+    {
+      "beseda": "Računalniška igra",
+      "prepovedane": [
+        "igrati",
+        "konzola",
+        "level",
+        "igralec",
+        "Minecraft"
+      ]
+    },
+    {
+      "beseda": "Pokovka",
+      "prepovedane": [
+        "koruza",
+        "kino",
+        "mikrovalovna",
+        "slano",
+        "pokati"
+      ]
+    },
+    {
+      "beseda": "Hladilnik",
+      "prepovedane": [
+        "hrana",
+        "mrzlo",
+        "kuhinja",
+        "zmrzovalnik",
+        "odpreti"
+      ]
+    },
+    {
+      "beseda": "Pralni stroj",
+      "prepovedane": [
+        "perilo",
+        "oprati",
+        "voda",
+        "obleke",
+        "centrifuga"
+      ]
+    },
+    {
+      "beseda": "Sesalnik",
+      "prepovedane": [
+        "prah",
+        "čistiti",
+        "tla",
+        "hrup",
+        "preproga"
+      ]
+    },
+    {
+      "beseda": "Budilka",
+      "prepovedane": [
+        "zjutraj",
+        "zbuditi",
+        "ura",
+        "zvoni",
+        "spati"
+      ]
+    },
+    {
+      "beseda": "Zobna ščetka",
+      "prepovedane": [
+        "zobje",
+        "pasta",
+        "umivati",
+        "usta",
+        "zjutraj"
+      ]
+    },
+    {
+      "beseda": "Dežnik",
+      "prepovedane": [
+        "dež",
+        "moker",
+        "odpreti",
+        "palica",
+        "nebo"
+      ]
+    },
+    {
+      "beseda": "Očala",
+      "prepovedane": [
+        "oči",
+        "videti",
+        "steklo",
+        "nositi",
+        "okvir"
+      ]
+    },
+    {
+      "beseda": "Denar",
+      "prepovedane": [
+        "evro",
+        "plačati",
+        "bankovec",
+        "banka",
+        "kovanec"
+      ]
+    },
+    {
+      "beseda": "Banka",
+      "prepovedane": [
+        "denar",
+        "račun",
+        "kredit",
+        "bankomat",
+        "varčevati"
+      ]
+    },
+    {
+      "beseda": "Blagajna",
+      "prepovedane": [
+        "plačati",
+        "trgovina",
+        "račun",
+        "denar",
+        "vrsta"
+      ]
+    },
+    {
+      "beseda": "Bolnišnica",
+      "prepovedane": [
+        "zdravnik",
+        "postelja",
+        "bolnik",
+        "operacija",
+        "reševalci"
+      ]
+    },
+    {
+      "beseda": "Učitelj",
+      "prepovedane": [
+        "šola",
+        "razred",
+        "učenci",
+        "ocena",
+        "tabla"
+      ]
+    },
+    {
+      "beseda": "Pilot",
+      "prepovedane": [
+        "letalo",
+        "leteti",
+        "kabina",
+        "letališče",
+        "kapitan"
+      ]
+    },
+    {
+      "beseda": "Matura",
+      "prepovedane": [
+        "izpit",
+        "srednja šola",
+        "konec",
+        "maturant",
+        "ples"
+      ]
+    },
+    {
+      "beseda": "Spričevalo",
+      "prepovedane": [
+        "ocena",
+        "šola",
+        "konec leta",
+        "odlično",
+        "papir"
+      ]
+    },
+    {
+      "beseda": "Domača naloga",
+      "prepovedane": [
+        "šola",
+        "učitelj",
+        "delati",
+        "doma",
+        "zvezek"
+      ]
+    },
+    {
+      "beseda": "Odmor",
+      "prepovedane": [
+        "šola",
+        "zvonec",
+        "malica",
+        "minute",
+        "pouk"
+      ]
+    },
+    {
+      "beseda": "Knjiga",
+      "prepovedane": [
+        "brati",
+        "strani",
+        "pisatelj",
+        "zgodba",
+        "knjižnica"
+      ]
+    },
+    {
+      "beseda": "Avto",
+      "prepovedane": [
+        "voziti",
+        "kolesa",
+        "cesta",
+        "bencin",
+        "volan"
+      ]
+    },
+    {
+      "beseda": "Ladja",
+      "prepovedane": [
+        "morje",
+        "pluti",
+        "kapitan",
+        "pristanišče",
+        "krov"
+      ]
+    },
+    {
+      "beseda": "Semafor",
+      "prepovedane": [
+        "rdeča",
+        "zelena",
+        "luč",
+        "cesta",
+        "ustaviti"
+      ]
+    },
+    {
+      "beseda": "Avtocesta",
+      "prepovedane": [
+        "cesta",
+        "hitro",
+        "vinjeta",
+        "avto",
+        "pas"
+      ]
+    },
+    {
+      "beseda": "Vozniški izpit",
+      "prepovedane": [
+        "avtošola",
+        "voziti",
+        "inštruktor",
+        "opraviti",
+        "avto"
+      ]
+    },
+    {
+      "beseda": "Reka",
+      "prepovedane": [
+        "voda",
+        "teči",
+        "most",
+        "struga",
+        "Sava"
+      ]
+    },
+    {
+      "beseda": "Slap",
+      "prepovedane": [
+        "voda",
+        "pada",
+        "visok",
+        "šum",
+        "reka"
+      ]
+    },
+    {
+      "beseda": "Mavrica",
+      "prepovedane": [
+        "barve",
+        "dež",
+        "sonce",
+        "lok",
+        "nebo"
+      ]
+    },
+    {
+      "beseda": "Strela",
+      "prepovedane": [
+        "nevihta",
+        "grom",
+        "nebo",
+        "blisk",
+        "udari"
+      ]
+    },
+    {
+      "beseda": "Sneg",
+      "prepovedane": [
+        "bel",
+        "zima",
+        "mrzlo",
+        "kepa",
+        "pada"
+      ]
+    },
+    {
+      "beseda": "Zvezda",
+      "prepovedane": [
+        "nebo",
+        "noč",
+        "svetiti",
+        "utrinek",
+        "sonce"
+      ]
+    },
+    {
+      "beseda": "Vulkan",
+      "prepovedane": [
+        "lava",
+        "izbruh",
+        "gora",
+        "ogenj",
+        "pepel"
+      ]
+    },
+    {
+      "beseda": "Pivo",
+      "prepovedane": [
+        "alkohol",
+        "pena",
+        "kozarec",
+        "Laško",
+        "Union"
+      ]
+    },
+    {
+      "beseda": "Vino",
+      "prepovedane": [
+        "grozdje",
+        "alkohol",
+        "kozarec",
+        "rdeče",
+        "belo"
+      ]
+    },
+    {
+      "beseda": "Jabolko",
+      "prepovedane": [
+        "sadje",
+        "rdeče",
+        "zeleno",
+        "drevo",
+        "Newton"
+      ]
+    },
+    {
+      "beseda": "Banana",
+      "prepovedane": [
+        "rumena",
+        "sadje",
+        "opica",
+        "olupiti",
+        "dolga"
+      ]
+    },
+    {
+      "beseda": "Limona",
+      "prepovedane": [
+        "kisla",
+        "rumena",
+        "sadje",
+        "sok",
+        "citrus"
+      ]
+    },
+    {
+      "beseda": "Krompir",
+      "prepovedane": [
+        "pomfri",
+        "zelenjava",
+        "olupiti",
+        "zemlja",
+        "pire"
+      ]
+    },
+    {
+      "beseda": "Hrenovka",
+      "prepovedane": [
+        "klobasa",
+        "hot dog",
+        "gorčica",
+        "meso",
+        "kuhati"
+      ]
+    },
+    {
+      "beseda": "Ples",
+      "prepovedane": [
+        "glasba",
+        "plesati",
+        "gibati",
+        "tango",
+        "valček"
+      ]
+    },
+    {
+      "beseda": "Kitara",
+      "prepovedane": [
+        "strune",
+        "igrati",
+        "glasba",
+        "akord",
+        "rock"
+      ]
+    },
+    {
+      "beseda": "Koncert",
+      "prepovedane": [
+        "glasba",
+        "oder",
+        "pevec",
+        "vstopnica",
+        "publika"
+      ]
+    },
+    {
+      "beseda": "Mikrofon",
+      "prepovedane": [
+        "peti",
+        "govoriti",
+        "glas",
+        "oder",
+        "karaoke"
+      ]
+    },
+    {
+      "beseda": "Karaoke",
+      "prepovedane": [
+        "peti",
+        "mikrofon",
+        "pesem",
+        "besedilo",
+        "lokal"
+      ]
+    }
   ]
 }
